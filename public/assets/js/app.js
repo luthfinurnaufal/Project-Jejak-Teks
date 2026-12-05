@@ -1,0 +1,195 @@
+// Entry point: hubungkan form, pembaca berkas, dan tampilan hasil.
+
+import { compare } from "./core/similarity.js?v=20261205-static";
+import {
+  extractFileText,
+  getFileErrorMessage,
+  MAX_FILE_SIZE_BYTES,
+  SUPPORTED_FILE_EXTENSIONS
+} from "./features/file-extractor.js";
+import {
+  clearValidation,
+  countWords,
+  setMessage,
+  updateCounts,
+  validateTexts,
+  MIN_WORDS
+} from "./ui/form-validation.js?v=20261205-static";
+import { renderResult } from "./ui/result-renderer.js?v=20261205-static";
+
+function syncBackgroundMotion() {
+  document.documentElement.classList.toggle("is-page-hidden", document.hidden);
+}
+
+document.addEventListener("visibilitychange", syncBackgroundMotion);
+syncBackgroundMotion();
+
+// Elemen yang dipakai lintas handler.
+const elements = {
+  form: document.querySelector("#compare-form"),
+  textA: document.querySelector("#text-a"),
+  textB: document.querySelector("#text-b"),
+  fileA: document.querySelector("#file-a"),
+  fileB: document.querySelector("#file-b"),
+  fileStatusA: document.querySelector("#file-status-a"),
+  fileStatusB: document.querySelector("#file-status-b"),
+  countA: document.querySelector("#count-a"),
+  countB: document.querySelector("#count-b"),
+  result: document.querySelector("#result"),
+  message: document.querySelector("#form-message"),
+  compareButton: document.querySelector("#compare-button"),
+  clearButton: document.querySelector("#clear-button"),
+  score: document.querySelector("#score"),
+  resultExplainer: document.querySelector("#result-explainer"),
+  scoreBreakdown: document.querySelector("#score-breakdown"),
+  matchCount: document.querySelector("#match-count"),
+  interpretation: document.querySelector("#interpretation"),
+  matchList: document.querySelector("#match-list"),
+  matchRange: document.querySelector("#match-range"),
+  matchToggle: document.querySelector("#match-toggle"),
+  noMatches: document.querySelector("#no-matches")
+};
+
+// Perbarui jumlah kata dan status setelah teks diedit.
+function handleInput(event) {
+  updateCounts(elements);
+
+  const fileStatus = event.currentTarget.id === "text-a"
+    ? elements.fileStatusA
+    : elements.fileStatusB;
+
+  if (fileStatus.dataset.fileName) {
+    fileStatus.textContent = `Teks dari ${fileStatus.dataset.fileName} diubah`;
+  }
+
+  if (!elements.result.hidden) {
+    elements.result.hidden = true;
+    setMessage(elements.message, "Teks berubah. Periksa kembali untuk memperbarui hasil.");
+  }
+
+  if (!elements.textA.hasAttribute("aria-invalid") && !elements.textB.hasAttribute("aria-invalid")) return;
+
+  const textAIsShort = countWords(elements.textA.value) < MIN_WORDS;
+  const textBIsShort = countWords(elements.textB.value) < MIN_WORDS;
+  elements.textA.setAttribute("aria-invalid", String(textAIsShort));
+  elements.textB.setAttribute("aria-invalid", String(textBIsShort));
+
+  if (!textAIsShort && !textBIsShort) {
+    clearValidation(elements);
+    setMessage(elements.message, "Kedua teks sudah memenuhi jumlah kata minimum.");
+  }
+}
+
+async function handleFileSelection(event) {
+  const input = event.currentTarget;
+  const file = input.files?.[0];
+  if (!file) return;
+
+  await processFileSelection(input, file);
+}
+
+// Baca isi berkas langsung di browser.
+async function processFileSelection(input, file) {
+  const isReference = input.id === "file-a";
+  const textArea = isReference ? elements.textA : elements.textB;
+  const fileStatus = isReference ? elements.fileStatusA : elements.fileStatusB;
+  const fieldName = isReference ? "teks acuan" : "teks pembanding";
+  const extension = file.name.split(".").pop()?.toLocaleLowerCase("id-ID");
+
+  delete fileStatus.dataset.fileName;
+  fileStatus.classList.remove("is-error");
+  elements.result.hidden = true;
+
+  if (!SUPPORTED_FILE_EXTENSIONS.has(extension)) {
+    fileStatus.textContent = "Format tidak didukung. Pilih TXT, JPEG, PNG, PDF, atau DOCX.";
+    fileStatus.classList.add("is-error");
+    setMessage(elements.message, "Pilih TXT, JPEG, PNG, PDF, atau DOCX.", true);
+    input.value = "";
+    return;
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
+    fileStatus.textContent = "Ukuran berkas melebihi 20 MB.";
+    fileStatus.classList.add("is-error");
+    setMessage(elements.message, "Pilih berkas dengan ukuran maksimal 20 MB.", true);
+    input.value = "";
+    return;
+  }
+
+  fileStatus.textContent = `Membaca ${file.name}...`;
+  setMessage(elements.message, "Sedang membaca berkas di browser ini.");
+
+  try {
+    const extractedText = await extractFileText(file, extension, fileStatus);
+
+    if (extractedText.trim()) {
+      textArea.value = extractedText;
+      clearValidation(elements);
+      updateCounts(elements);
+      fileStatus.dataset.fileName = file.name;
+      fileStatus.textContent = `Dibaca: ${file.name}`;
+      textArea.focus();
+      setMessage(elements.message, `Teks dari berkas dimuat ke kolom ${fieldName}. Berkas diproses di browser dan tidak diunggah.`);
+    } else {
+      fileStatus.textContent = "Tidak ada teks yang ditemukan. Coba berkas lain.";
+      fileStatus.classList.add("is-error");
+      setMessage(elements.message, "Tidak ada teks yang dapat dibaca dari berkas ini.", true);
+    }
+  } catch (error) {
+    fileStatus.textContent = getFileErrorMessage(error);
+    fileStatus.classList.add("is-error");
+    setMessage(elements.message, fileStatus.textContent, true);
+  } finally {
+    input.value = "";
+  }
+}
+
+// Bandingkan kedua teks dan tampilkan hasilnya.
+async function handleSubmit(event) {
+  event.preventDefault();
+  if (!validateTexts(elements)) return;
+
+  clearValidation(elements);
+  elements.result.hidden = true;
+  elements.form.setAttribute("aria-busy", "true");
+  elements.compareButton.disabled = true;
+  setMessage(elements.message, "Sedang membandingkan kedua teks di perangkat ini.");
+
+  try {
+    await new Promise((resolve) => window.requestAnimationFrame(resolve));
+    renderResult(elements, compare(elements.textA.value, elements.textB.value));
+    setMessage(elements.message, "Perbandingan selesai di perangkat ini.");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    elements.result.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+  } catch {
+    setMessage(elements.message, "Pemeriksaan gagal. Pastikan kedua teks masih tersedia, lalu coba lagi.", true);
+  } finally {
+    elements.form.setAttribute("aria-busy", "false");
+    elements.compareButton.disabled = false;
+  }
+}
+
+// Kosongkan teks dan status unggahan.
+function clearTexts() {
+  elements.form.reset();
+  clearValidation(elements);
+  updateCounts(elements);
+  elements.result.hidden = true;
+  elements.fileStatusA.textContent = "atau tempel teks di atas";
+  elements.fileStatusB.textContent = "atau tempel teks di atas";
+  elements.fileStatusA.classList.remove("is-error");
+  elements.fileStatusB.classList.remove("is-error");
+  delete elements.fileStatusA.dataset.fileName;
+  delete elements.fileStatusB.dataset.fileName;
+  setMessage(elements.message, "Teks dihapus. Tempelkan dua teks untuk memulai pemeriksaan.");
+  elements.textA.focus();
+}
+
+// Pasang event handler dan hitung kondisi awal form.
+elements.textA.addEventListener("input", handleInput);
+elements.textB.addEventListener("input", handleInput);
+elements.fileA.addEventListener("change", handleFileSelection);
+elements.fileB.addEventListener("change", handleFileSelection);
+elements.form.addEventListener("submit", handleSubmit);
+elements.clearButton.addEventListener("click", clearTexts);
+updateCounts(elements);

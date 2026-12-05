@@ -1,0 +1,263 @@
+/* Responsive layouts and motion preferences. */
+
+@media (max-width: 900px) {
+  .site-header-inner {
+    gap: 20px;
+    padding-inline: var(--content-inset);
+  }
+
+  .site-navigation-list {
+    gap: 16px;
+  }
+
+  main {
+    padding-inline: var(--content-inset);
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+    gap: 28px;
+  }
+
+  .checker-section {
+    padding: 26px;
+  }
+
+  .text-field {
+    padding: 14px;
+  }
+
+  .site-footer-main,
+  .site-footer-bottom {
+    padding-inline: var(--content-inset);
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px var(--content-inset) 10px;
+  }
+
+  .site-navigation {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .site-navigation-list {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 2px 0;
+  }
+
+  .header-cta {
+    min-height: 44px;
+    padding-inline: 12px;
+    margin-left: auto;
+    font-size: 0.875rem;
+  }
+
+  main {
+    padding-inline: var(--content-inset);
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 28px 0;
+  }
+
+  .method-card {
+    max-width: 520px;
+    padding: 22px;
+  }
+
+  .checker-section {
+    padding: 22px;
+    border-radius: 8px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .section-heading > p {
+    max-width: 540px;
+  }
+
+  .text-pair {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  textarea {
+    min-height: 150px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .button-row {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .result {
+    padding: 18px;
+  }
+
+  .research-context {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .context-index strong {
+    font-size: 2.2rem;
+  }
+
+  .system-section {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 30px 0 36px;
+  }
+
+  .site-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    padding: 30px var(--content-inset) 24px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer-bottom {
+    padding: 16px var(--content-inset);
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header-inner {
+    padding-inline: var(--content-inset);
+  }
+
+  .site-navigation-list {
+    gap: 2px 12px;
+  }
+
+  .site-navigation a {
+    font-size: 0.875rem;
+  }
+
+  .header-cta {
+    padding-inline: 10px;
+  }
+
+  main {
+    padding-inline: var(--content-inset);
+  }
+
+  .intro h1 {
+    font-size: 2rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .method-pair {
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .checker-section {
+    padding: 18px 14px;
+    margin-inline: 0;
+  }
+
+  .text-field {
+    padding: 12px;
+  }
+
+  .file-row {
+    gap: 8px;
+  }
+
+  .file-button {
+    padding-inline: 9px;
+    font-size: 0.875rem;
+  }
+
+  .result-summary {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .score-block {
+    text-align: left;
+  }
+
+  .result-details {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .research-context {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .context-index {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .context-index strong {
+    font-size: 1.55rem;
+  }
+
+  .site-footer-main {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px var(--content-inset) 22px;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+
+  .site-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px var(--content-inset) 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before,
+  body::after {
+    animation: none !important;
+    background-position: 0 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

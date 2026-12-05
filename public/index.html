@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FAF8FF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B1326" media="(prefers-color-scheme: dark)">
+    <title>JejakTeks | Pemeriksaan kemiripan tugas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon/jejakteks.png">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sections/intro.css">
+    <link rel="stylesheet" href="assets/css/sections/checker.css">
+    <link rel="stylesheet" href="assets/css/sections/research.css">
+    <link rel="stylesheet" href="assets/css/sections/conclusion.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script type="module" src="assets/js/app.js?v=20261205-static"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke alat pemeriksaan</a>
+    <!-- Header dan navigasi utama. -->
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="#pemeriksaan" aria-label="JejakTeks, beranda">
+          <span class="site-brand-name">Jejak<span>Teks</span></span>
+          <span class="site-brand-note">Pemeriksaan teks tugas</span>
+        </a>
+        <nav class="site-navigation" aria-label="Navigasi utama">
+          <ul class="site-navigation-list">
+            <li><a href="#pemeriksaan">Pemeriksaan</a></li>
+            <li><a href="#konteks">Konteks kajian</a></li>
+            <li><a href="#rekomendasi">Kesimpulan</a></li>
+          </ul>
+        </nav>
+        <a class="header-cta" href="#pemeriksaan">Bandingkan teks</a>
+      </div>
+    </header>
+
+    <!-- Konten utama website. -->
+    <main id="main">
+      <section class="about-band" aria-labelledby="about-title">
+        <p class="about-title" id="about-title">Tentang Website</p>
+        <p>JejakTeks menampilkan frasa yang sama agar kemiripan teks dapat ditinjau bersama konteksnya.</p>
+      </section>
+
+      <section class="intro" id="home" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <h1 id="page-title">Periksa kemiripan.<br><em>Tinjau konteksnya.</em></h1>
+          <p class="intro-lede">Bandingkan dua teks tugas dan lihat frasa yang sama. Hasilnya membantu peninjauan, bukan menetapkan siapa yang menyalin.</p>
+          <a class="text-link" href="#pemeriksaan">Mulai dengan dua teks <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="method-card" aria-labelledby="method-title">
+          <h2 id="method-title">Dua teks, satu tinjauan</h2>
+          <div class="method-pair" aria-label="Teks acuan dibandingkan dengan teks pembanding">
+            <span><b>A</b> Acuan</span>
+            <span class="method-divider" aria-hidden="true">/</span>
+            <span><b>B</b> Pembanding</span>
+          </div>
+          <p>Skor membandingkan rangkaian lima kata yang sama. Kutipan, istilah umum, dan sumber bersama tetap perlu diperiksa.</p>
+        </aside>
+      </section>
+
+      <section class="checker-section" id="pemeriksaan" aria-labelledby="checker-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / PEMERIKSAAN TEKS</p>
+            <h2 id="checker-title">Bandingkan dua teks</h2>
+          </div>
+          <p id="file-guidance">Tempel teks di kedua kolom. Berkas didukung: TXT, JPEG, PNG, PDF hingga 30 halaman, atau DOCX (maks. 20 MB).</p>
+        </div>
+
+        <form id="compare-form" novalidate>
+          <fieldset class="text-pair">
+            <legend class="visually-hidden">Teks yang akan dibandingkan</legend>
+            <div class="text-field">
+              <label for="text-a"><span class="field-index">A</span> Teks acuan</label>
+              <textarea id="text-a" name="text-a" rows="8" placeholder="Tempelkan teks tugas pertama di sini" spellcheck="true" required aria-describedby="count-a hint-a"></textarea>
+              <div class="field-meta">
+                <output id="count-a" for="text-a">0 kata</output>
+                <span id="hint-a">Minimal 5 kata</span>
+              </div>
+              <div class="file-row">
+                <input class="visually-hidden file-input" id="file-a" type="file" accept=".txt,.jpg,.jpeg,.png,.pdf,.docx,text/plain,image/jpeg,image/png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Pilih berkas untuk teks acuan" aria-describedby="file-guidance">
+                <label class="file-button" for="file-a">Pilih berkas</label>
+                <span class="file-status" id="file-status-a" aria-live="polite">atau tempel teks di atas</span>
+              </div>
+            </div>
+
+            <div class="text-field">
+              <label for="text-b"><span class="field-index">B</span> Teks pembanding</label>
+              <textarea id="text-b" name="text-b" rows="8" placeholder="Tempelkan teks tugas kedua di sini" spellcheck="true" required aria-describedby="count-b hint-b"></textarea>
+              <div class="field-meta">
+                <output id="count-b" for="text-b">0 kata</output>
+                <span id="hint-b">Minimal 5 kata</span>
+              </div>
+              <div class="file-row">
+                <input class="visually-hidden file-input" id="file-b" type="file" accept=".txt,.jpg,.jpeg,.png,.pdf,.docx,text/plain,image/jpeg,image/png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Pilih berkas untuk teks pembanding" aria-describedby="file-guidance">
+                <label class="file-button" for="file-b">Pilih berkas</label>
+                <span class="file-status" id="file-status-b" aria-live="polite">atau tempel teks di atas</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <p id="form-message" class="form-message" role="status" aria-live="polite">Belum ada teks yang diperiksa.</p>
+            <div class="button-row">
+              <button class="button button-quiet" id="clear-button" type="button">Hapus teks</button>
+              <button class="button button-primary" id="compare-button" type="submit">Periksa kemiripan</button>
+            </div>
+          </div>
+        </form>
+
+        <section id="result" class="result" aria-labelledby="result-title" aria-live="polite" hidden>
+          <div class="result-summary">
+            <div>
+              <h2 id="result-title">Frasa lima kata yang sama</h2>
+              <p class="result-explainer" id="result-explainer">Indeks kemiripan berdasarkan frekuensi rangkaian lima kata yang sama.</p>
+            </div>
+            <div class="score-block">
+              <strong id="score">0%</strong>
+              <span>tumpang tindih frasa lima kata</span>
+              <p class="score-note" id="interpretation" aria-live="polite"> Belum ada hasil perbandingan.</p>
+            </div>
+          </div>
+          <details class="score-method" open>
+            <summary>Rincian perhitungan skor</summary>
+            <p class="score-method-copy">Teks diubah ke huruf kecil dan dinormalisasi sebelum tanda baca dipisahkan dari kata. Lalu sistem membentuk rangkaian berurutan yang masing-masing berisi lima kata. Rangkaian saling bertumpuk: kata 1–5, lalu 2–6, dan seterusnya. Untuk setiap rangkaian yang sama, frekuensi yang lebih kecil menjadi kecocokan dan frekuensi yang lebih besar menjadi gabungan; kedua nilai dijumlahkan untuk semua rangkaian. Skor = total kecocokan ÷ total gabungan × 100, dibulatkan ke persen terdekat. Skor 100% berarti frekuensi rangkaian lima kata sama menurut metode ini, bukan jaminan seluruh teks identik. Sinonim dan kesamaan makna tidak dihitung.</p>
+            <p class="score-breakdown" id="score-breakdown"></p>
+          </details>
+          <div class="result-details">
+            <div><span class="detail-label">Frasa unik yang sama</span><strong id="match-count">0</strong></div>
+            <div><span class="detail-label">Cara membaca</span><p id="interpretation">Tinjau frasa yang sama bersama konteks sumber dan instruksi tugas.</p></div>
+          </div>
+          <div class="matches-wrap">
+            <h3>Potongan yang sama</h3>
+            <p id="match-range" class="match-range" aria-live="polite" hidden></p>
+            <ul id="match-list" class="match-list"></ul>
+            <button class="match-toggle" id="match-toggle" type="button" aria-controls="match-list" aria-expanded="false" hidden></button>
+            <p id="no-matches" class="empty-match" hidden>Belum ada rangkaian lima kata yang sama. Ini tidak membuktikan bahwa kedua teks sepenuhnya berbeda.</p>
+          </div>
+          <p class="caution">Tinjau kutipan, sumber bersama, waktu pengumpulan, dan riwayat dokumen sebelum mengambil tindakan.</p>
+        </section>
+
+        <p class="local-processing-note">Teks dan berkas diproses langsung di browser ini. Berkas tidak diunggah atau disimpan ke server.</p>
+      </section>
+
+      <!-- Latar kajian dan kesimpulan sistem. -->
+      <section class="research-context" id="konteks" aria-labelledby="context-title">
+        <div class="context-index"><span>Konteks Kajian</span><strong>SI</strong></div>
+        <div class="context-copy">
+          <h2 id="context-title">Kejujuran dan amanah dalam proses belajar</h2>
+          <p class="context-affiliation">Program Studi Sistem Informasi · Universitas Bakti Tunas Husada Tasikmalaya</p>
+          <p>Perkuliahan di bidang teknologi informasi, pemrograman, pengolahan data, dan pengembangan sistem menuntut usaha mandiri serta tanggung jawab akademik. Penelitian ini mengkaji bentuk kecurangan akademik, faktor penyebab, dan pengalaman mahasiswa dalam menyaksikannya.</p>
+          <p class="survey-note"><strong>Survei direncanakan:</strong> pertanyaan akan menggali bentuk kecurangan yang pernah ditemukan atau disaksikan serta frekuensi kejadiannya. Hasil survei belum tersedia.</p>
+        </div>
+      </section>
+
+      <!-- Ringkasan sistem yang dibuat. -->
+      <section class="system-section" id="rekomendasi" aria-labelledby="system-title">
+        <div class="system-heading">
+          <p class="section-index">02 / KESIMPULAN</p>
+          <h2 id="system-title">Website pemeriksa kemiripan teks</h2>
+        </div>
+        <div class="system-conclusion">
+          <p>Website ini membandingkan dua teks tugas, lalu menampilkan skor kemiripan dan frasa yang sama. Teks dan berkas diproses langsung di browser; hasil perbandingan tidak disimpan ke server.</p>
+          <p class="system-limit">Hasil hanya menunjukkan kemiripan tekstual. Peninjau tetap perlu mempertimbangkan konteks tugas, kutipan, dan sumber sebelum mengambil keputusan.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Informasi dan navigasi footer. -->
+    <footer class="site-footer" aria-labelledby="footer-title">
+      <div class="site-footer-main">
+        <section class="footer-about" aria-labelledby="footer-title">
+          <a class="site-brand" href="#pemeriksaan" aria-label="JejakTeks, kembali ke pemeriksaan">
+            <span class="site-brand-name">Jejak<span>Teks</span></span>
+            <span class="site-brand-note">Pemeriksaan teks tugas</span>
+          </a>
+          <h2 id="footer-title">Alat bantu untuk meninjau kemiripan teks.</h2>
+          <p>Jejak Teks membandingkan dua teks tugas dan menyoroti rangkaian kata yang sama agar pengguna dapat meninjau isi bersama konteksnya.</p>
+          <p class="footer-note">Skor kemiripan bukan bukti plagiarisme dan tidak menentukan siapa yang menyalin.</p>
+        </section>
+
+        <nav class="footer-navigation" aria-label="Navigasi footer">
+          <h2>Jelajahi</h2>
+          <ul>
+            <li><a href="#pemeriksaan">Pemeriksaan</a></li>
+            <li><a href="#konteks">Konteks kajian</a></li>
+            <li><a href="#rekomendasi">Kesimpulan</a></li>
+          </ul>
+        </nav>
+
+        <section class="footer-contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">Kontak pembuat</h2>
+          <p>Profile Admin Pembuat</p>
+          <a href="https://instagram.com/charlesclsius" target="_blank" rel="noopener">MUHAMMAD DIRA ANSHORI</a>
+          <a href="https://rizzqimln.my.id/" target="_blank" rel="noopener" >RIZZQI MAULANA ILHAMI</a>
+          <a href="https://luthfinurnaufal.vercel.app/" target="_blank" rel="noopener">LUTHFI NUR NAUFAL</a>
+        </section>
+      </div>
+
+      <div class="site-footer-bottom">
+        <p>Alat bantu peninjauan akademik · © 2026  || Program Studi Sistem Informasi Universitas BTH</p>
+        <a href="#pemeriksaan">Kembali ke atas</a>
+      </div>
+    </footer>
+  </body>
+</html>
