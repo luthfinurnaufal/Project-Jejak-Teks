@@ -11,8 +11,11 @@
   grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: 32px;
-  padding: 40px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 32px;
+  margin: 32px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 
 .system-heading .eyebrow {
