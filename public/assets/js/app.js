@@ -28,15 +28,20 @@ function initMenuToggle() {
   if (!button || !header) return;
 
   const icon = button.querySelector(".menu-toggle-icon");
+  const backdrop = document.querySelector("#menu-backdrop");
   const setOpen = (open) => {
     header.classList.toggle("is-menu-open", open);
     button.setAttribute("aria-expanded", String(open));
     if (icon) icon.textContent = open ? "✕" : "☰";
+    document.documentElement.style.overflow = open ? "hidden" : "";
   };
 
   button.addEventListener("click", () => {
     setOpen(!header.classList.contains("is-menu-open"));
   });
+  if (backdrop) {
+    backdrop.addEventListener("click", () => setOpen(false));
+  }
   header.addEventListener("click", (event) => {
     if (event.target.closest("a")) setOpen(false);
   });

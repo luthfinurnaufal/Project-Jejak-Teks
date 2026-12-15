@@ -43,6 +43,14 @@
 }
 
 @media (max-width: 700px) {
+  :root {
+    --content-inset: 24px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   .site-header-inner {
     flex-wrap: wrap;
     gap: 8px 16px;
@@ -52,22 +60,62 @@
   .menu-toggle {
     display: inline-flex;
     margin-left: auto;
+    position: relative;
+    z-index: 25;
   }
 
-  .site-navigation {
-    display: none;
-    order: 3;
-    flex-basis: 100%;
-  }
-
-  .site-header.is-menu-open .site-navigation {
+  .menu-backdrop {
     display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: rgb(6 10 22 / 45%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 240ms ease, visibility 0s linear 240ms;
   }
 
-  .site-header.is-menu-open .header-actions {
+  .site-header.is-menu-open .menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 240ms ease;
+  }
+
+  .site-menu-panel {
     display: flex;
-    order: 4;
-    flex-basis: 100%;
+    flex-direction: column;
+    gap: 24px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 20;
+    width: min(320px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: 92px 24px 24px;
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: -12px 0 32px rgb(0 0 0 / 18%);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 240ms ease, visibility 0s linear 240ms;
+  }
+
+  .site-header.is-menu-open .site-menu-panel {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 240ms ease;
+  }
+
+  .site-menu-panel .site-navigation-list {
+    grid-template-columns: 1fr;
+  }
+
+  .site-menu-panel .header-actions {
+    display: flex;
+    margin-top: auto;
     margin-left: 0;
   }
 
@@ -88,7 +136,6 @@
   }
 
   .header-actions {
-    display: none;
     margin-left: auto;
     gap: 8px;
   }
@@ -170,6 +217,19 @@
 
   textarea {
     min-height: 150px;
+    font-size: 1rem;
+  }
+
+  .context-copy > p:not(.eyebrow),
+  .score-method-copy,
+  .score-breakdown,
+  .local-processing-note {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .creator-item-action {
+    font-size: 0.8125rem;
   }
 
   .form-actions {

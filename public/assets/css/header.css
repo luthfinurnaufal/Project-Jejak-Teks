@@ -213,3 +213,11 @@
   line-height: 1;
 }
 
+.site-menu-panel {
+  display: contents;
+}
+
+.menu-backdrop {
+  display: none;
+}
+
