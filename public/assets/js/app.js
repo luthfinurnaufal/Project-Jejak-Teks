@@ -58,7 +58,7 @@ function initMenuToggle() {
     if (event.key !== "Tab" || !header.classList.contains("is-menu-open")) return;
     const panel = document.querySelector("#site-navigation");
     if (!panel) return;
-    const focusable = [button, ...panel.querySelectorAll("a[href], button:not([disabled])")];
+    const focusable = [...panel.querySelectorAll("a[href], button:not([disabled])"), button];
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (event.shiftKey && document.activeElement === first) {
@@ -114,6 +114,12 @@ const elements = {
 
 // Perbarui jumlah kata dan status setelah teks diedit.
 function handleInput(event) {
+  if (event.currentTarget.value.length > MAX_TEXT_CHARS) {
+    if (!elements.result.hidden) elements.result.hidden = true;
+    setMessage(elements.message, "Teks terlalu panjang untuk dibandingkan di browser. Persingkat teks atau bagi menjadi dua bagian.", true);
+    return;
+  }
+
   updateCounts(elements, event.currentTarget);
 
   const fileStatus = event.currentTarget.id === "text-a"

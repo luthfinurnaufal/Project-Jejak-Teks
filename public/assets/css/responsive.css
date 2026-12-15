@@ -127,7 +127,6 @@
   }
 
   .section-heading h2,
-  .system-heading h2,
   .context-copy h2 {
     line-height: 1.32;
   }
@@ -143,13 +142,6 @@
     padding: 12px var(--content-inset) 10px;
   }
 
-
-  .site-navigation-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 16px;
-    padding: 2px 0;
-  }
 
   .site-navigation a {
     width: 100%;
@@ -288,12 +280,6 @@
     font-size: 2.2rem;
   }
 
-  .system-section {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 30px 22px 36px;
-  }
-
   .site-footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 24px;
@@ -406,13 +392,13 @@
   }
 
   .site-footer-main {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
     padding: 28px var(--content-inset) 22px;
   }
 
   .footer-about {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
   .site-footer-bottom {
