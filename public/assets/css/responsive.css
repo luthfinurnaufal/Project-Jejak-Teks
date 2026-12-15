@@ -55,9 +55,19 @@
   }
 
   .site-navigation-list {
-    flex-wrap: wrap;
-    gap: 4px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
     padding: 2px 0;
+  }
+
+  .site-navigation a {
+    width: 100%;
+  }
+
+  .text-field label:not(.file-button) {
+    min-height: 44px;
+    margin-bottom: 8px;
   }
 
   .header-actions {

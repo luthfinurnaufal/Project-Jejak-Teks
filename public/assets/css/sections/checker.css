@@ -306,6 +306,7 @@ textarea[aria-invalid="true"] {
 }
 
 .score-method summary {
+  padding: 13px 0;
   color: var(--ink);
   font-size: 0.9rem;
   font-weight: 700;
