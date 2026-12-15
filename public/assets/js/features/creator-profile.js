@@ -36,6 +36,7 @@ function applyAvatar(img, initialsElement, photo, altText, onError) {
   img.onerror = () => {
     img.hidden = true;
     img.removeAttribute("src");
+    delete img.dataset.appliedPhoto;
     initialsElement.hidden = false;
     if (onError) onError();
   };
@@ -43,11 +44,15 @@ function applyAvatar(img, initialsElement, photo, altText, onError) {
   if (!photo) {
     img.hidden = true;
     img.removeAttribute("src");
+    delete img.dataset.appliedPhoto;
     img.alt = "";
     initialsElement.hidden = false;
     return;
   }
 
+  if (img.dataset.appliedPhoto === photo) return;
+
+  img.dataset.appliedPhoto = photo;
   img.alt = altText;
   img.src = photo;
 }
@@ -125,10 +130,7 @@ export function initCreatorProfiles() {
   }
 
   function triggerDropEntrance() {
-    if (
-      document.documentElement.classList.contains("is-motion-paused")
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       detailView.classList.remove("is-entering");
       return;
     }

@@ -1,4 +1,4 @@
-import { getInterpretation } from "../core/similarity.js?v=20261215-kalimat";
+import { getInterpretation } from "../../../pembanding.js?v=20261215-kalimat";
 
 const MAX_DISPLAYED_MATCHES = 8;
 const SHORT_TEXT_WORDS = 20;
@@ -32,19 +32,32 @@ function showMatches(elements, phrases, visibleCount) {
   }
 }
 
-function showSentences(elements, sentences) {
+function showSentences(elements, sentences, visibleCount) {
   if (!elements.sentenceList || !elements.noSentences) return;
   elements.sentenceList.replaceChildren();
 
-  sentences.forEach((sentence) => {
+  sentences.slice(0, visibleCount).forEach((sentence) => {
     const item = document.createElement("li");
     item.textContent = "“" + sentence + "”";
     elements.sentenceList.append(item);
   });
 
   const hasSentences = sentences.length > 0;
+  const hasMore = sentences.length > MAX_DISPLAYED_MATCHES;
+  const allShown = visibleCount >= sentences.length;
   elements.sentenceList.hidden = !hasSentences;
   elements.noSentences.hidden = hasSentences;
+  if (elements.sentenceRange) elements.sentenceRange.hidden = !hasMore;
+  if (elements.sentenceToggle) elements.sentenceToggle.hidden = !hasMore;
+  if (hasMore && elements.sentenceRange) {
+    elements.sentenceRange.textContent = allShown
+      ? `Menampilkan semua ${sentences.length} kalimat yang sama.`
+      : `Menampilkan ${visibleCount} dari ${sentences.length} kalimat yang sama.`;
+  }
+  if (hasMore && elements.sentenceToggle) {
+    elements.sentenceToggle.textContent = allShown ? "Tampilkan lebih sedikit" : "Tampilkan semua kalimat";
+    elements.sentenceToggle.setAttribute("aria-expanded", String(allShown));
+  }
 }
 
 export function renderResult(elements, {
@@ -97,7 +110,17 @@ export function renderResult(elements, {
     updateMatches();
   };
 
-  showSentences(elements, sharedSentences);
+  let visibleSentenceCount = Math.min(MAX_DISPLAYED_MATCHES, sharedSentences.length);
+  const updateSentences = () => showSentences(elements, sharedSentences, visibleSentenceCount);
+  if (elements.sentenceToggle) {
+    elements.sentenceToggle.onclick = () => {
+      visibleSentenceCount = visibleSentenceCount >= sharedSentences.length
+        ? Math.min(MAX_DISPLAYED_MATCHES, sharedSentences.length)
+        : sharedSentences.length;
+      updateSentences();
+    };
+  }
+  updateSentences();
   updateMatches();
   elements.result.hidden = false;
 }

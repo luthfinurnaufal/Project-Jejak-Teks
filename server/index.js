@@ -80,7 +80,9 @@ const server = createServer(async (request, response) => {
       return;
     }
 
-    createReadStream(filePath).pipe(response);
+    const stream = createReadStream(filePath);
+    stream.on("error", () => response.destroy());
+    stream.pipe(response);
   } catch {
     sendText(response, 404, "Not Found");
   }

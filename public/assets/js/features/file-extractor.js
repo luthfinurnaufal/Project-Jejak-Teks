@@ -4,6 +4,10 @@ const LIBRARY_URLS = {
   mammoth: "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.0/mammoth.browser.min.js",
   tesseract: "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"
 };
+const LIBRARY_INTEGRITY = {
+  mammoth: "sha384-8NWE3bZDrmRI4IePMoQaEoLhAQ1MmRMJkdNgnGiHRFanTqsFKr0TmK6aSZvFJ/PO",
+  tesseract: "sha384-r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"
+};
 const PDFJS_VERSION = "6.5.438";
 const MAX_PDF_PAGES = 30;
 export const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
@@ -15,13 +19,14 @@ function createFileError(code) {
   return Object.assign(new Error(code), { code });
 }
 
-function loadScript(globalName, src) {
+function loadScript(globalName, src, integrity) {
   if (window[globalName]) return Promise.resolve(window[globalName]);
   if (scriptPromises.has(src)) return scriptPromises.get(src);
 
   const promise = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = src;
+    if (integrity) script.integrity = integrity;
     script.async = true;
     script.crossOrigin = "anonymous";
     script.referrerPolicy = "no-referrer";
@@ -46,6 +51,7 @@ function loadScript(globalName, src) {
   return promise;
 }
 
+// shortcut: pdf.js module import cannot carry SRI; self-host it if CDN trust is not acceptable.
 function loadPdfJs() {
   if (!pdfJsPromise) {
     const baseUrl = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build`;
@@ -62,7 +68,7 @@ function loadPdfJs() {
 }
 
 async function createOcrWorker(fileStatus) {
-  const tesseract = await loadScript("Tesseract", LIBRARY_URLS.tesseract);
+  const tesseract = await loadScript("Tesseract", LIBRARY_URLS.tesseract, LIBRARY_INTEGRITY.tesseract);
   let announcedPercent = 0;
   fileStatus.textContent = "Menyiapkan OCR. Data bahasa mungkin perlu diunduh saat pertama kali.";
 
@@ -149,7 +155,7 @@ export async function extractFileText(file, extension, fileStatus) {
   if (extension === "txt") return file.text();
 
   if (extension === "docx") {
-    const mammoth = await loadScript("mammoth", LIBRARY_URLS.mammoth);
+    const mammoth = await loadScript("mammoth", LIBRARY_URLS.mammoth, LIBRARY_INTEGRITY.mammoth);
     const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
     return result.value;
   }

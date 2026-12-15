@@ -1,6 +1,6 @@
 // Entry point: hubungkan form, pembaca berkas, dan tampilan hasil.
 
-import { compare } from "./core/similarity.js?v=20261215-kalimat";
+import { compare } from "../../pembanding.js?v=20261215-kalimat";
 import {
   extractFileText,
   getFileErrorMessage,
@@ -10,6 +10,7 @@ import {
 import {
   clearValidation,
   countWords,
+  MAX_TEXT_CHARS,
   setMessage,
   updateCounts,
   validateTexts
@@ -39,6 +40,9 @@ function initMenuToggle() {
   button.addEventListener("click", () => {
     setOpen(!header.classList.contains("is-menu-open"));
   });
+  window.matchMedia("(max-width: 1280px)").addEventListener("change", (event) => {
+    if (!event.matches) setOpen(false);
+  });
   if (backdrop) {
     backdrop.addEventListener("click", () => setOpen(false));
   }
@@ -49,6 +53,20 @@ function initMenuToggle() {
     if (event.key === "Escape" && header.classList.contains("is-menu-open")) {
       setOpen(false);
       button.focus();
+      return;
+    }
+    if (event.key !== "Tab" || !header.classList.contains("is-menu-open")) return;
+    const panel = document.querySelector("#site-navigation");
+    if (!panel) return;
+    const focusable = [button, ...panel.querySelectorAll("a[href], button:not([disabled])")];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 }
@@ -85,6 +103,8 @@ const elements = {
   wordOverlap: document.querySelector("#word-overlap"),
   interpretation: document.querySelector("#interpretation"),
   sentenceList: document.querySelector("#sentence-list"),
+  sentenceRange: document.querySelector("#sentence-range"),
+  sentenceToggle: document.querySelector("#sentence-toggle"),
   noSentences: document.querySelector("#no-sentences"),
   matchList: document.querySelector("#match-list"),
   matchRange: document.querySelector("#match-range"),
@@ -94,7 +114,7 @@ const elements = {
 
 // Perbarui jumlah kata dan status setelah teks diedit.
 function handleInput(event) {
-  updateCounts(elements);
+  updateCounts(elements, event.currentTarget);
 
   const fileStatus = event.currentTarget.id === "text-a"
     ? elements.fileStatusA
@@ -164,7 +184,7 @@ async function processFileSelection(input, file) {
   try {
     const extractedText = await extractFileText(file, extension, fileStatus);
 
-    if (extractedText.trim()) {
+    if (extractedText.trim() && extractedText.length <= MAX_TEXT_CHARS) {
       textArea.value = extractedText;
       clearValidation(elements);
       updateCounts(elements);
@@ -172,6 +192,10 @@ async function processFileSelection(input, file) {
       fileStatus.textContent = `Dibaca: ${file.name}`;
       textArea.focus();
       setMessage(elements.message, `Teks dari berkas dimuat ke kolom ${fieldName}. Berkas diproses di browser dan tidak diunggah.`);
+    } else if (extractedText.length > MAX_TEXT_CHARS) {
+      fileStatus.textContent = "Teks berkas terlalu panjang untuk dibandingkan di browser. Persingkat berkasnya.";
+      fileStatus.classList.add("is-error");
+      setMessage(elements.message, "Teks berkas terlalu panjang. Persingkat berkas lalu coba lagi.", true);
     } else {
       fileStatus.textContent = "Tidak ada teks yang ditemukan. Coba berkas lain.";
       fileStatus.classList.add("is-error");

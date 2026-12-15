@@ -1,6 +1,8 @@
 // Penghitungan kata dan validasi formulir.
 
-import { countSentences, tokenize } from "../core/similarity.js?v=20261215-kalimat";
+import { countSentences, tokenize } from "../../../pembanding.js?v=20261215-kalimat";
+
+export const MAX_TEXT_CHARS = 200_000;
 
 export function countWords(text) {
   return tokenize(text).length;
@@ -15,11 +17,13 @@ function formatTextMeta(text) {
   return `${countWords(text)} kata · ${countSentences(text)} kalimat`;
 }
 
-export function updateCounts(elements) {
-  const countTextA = formatTextMeta(elements.textA.value);
-  const countTextB = formatTextMeta(elements.textB.value);
-  elements.countA.textContent = countTextA;
-  elements.countB.textContent = countTextB;
+export function updateCounts(elements, changedElement = null) {
+  if (!changedElement || changedElement === elements.textA) {
+    elements.countA.textContent = formatTextMeta(elements.textA.value);
+  }
+  if (!changedElement || changedElement === elements.textB) {
+    elements.countB.textContent = formatTextMeta(elements.textB.value);
+  }
 }
 
 export function clearValidation(elements) {
@@ -28,6 +32,14 @@ export function clearValidation(elements) {
 }
 
 export function validateTexts(elements) {
+  if (elements.textA.value.length > MAX_TEXT_CHARS || elements.textB.value.length > MAX_TEXT_CHARS) {
+    const field = elements.textA.value.length > MAX_TEXT_CHARS ? elements.textA : elements.textB;
+    elements.result.hidden = true;
+    setMessage(elements.message, "Teks terlalu panjang untuk dibandingkan di browser. Persingkat teks atau bagi menjadi dua bagian.", true);
+    field.focus();
+    return false;
+  }
+
   const textAIsEmpty = countWords(elements.textA.value) === 0;
   const textBIsEmpty = countWords(elements.textB.value) === 0;
 

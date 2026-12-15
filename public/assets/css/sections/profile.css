@@ -342,11 +342,3 @@
 .profile-external-link:hover {
   color: var(--primary-hover);
 }
-
-html.is-motion-paused .profile-page-intro,
-html.is-motion-paused .profile-section,
-html.is-motion-paused .creator-item,
-html.is-motion-paused .profile-detail-card,
-html.is-motion-paused .profile-detail-view.is-entering {
-  animation: none !important;
-}

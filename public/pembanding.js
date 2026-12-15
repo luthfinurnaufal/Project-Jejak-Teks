@@ -12,9 +12,9 @@ function normalizeInput(text) {
     .toLocaleLowerCase("id-ID");
 }
 
-function splitSentenceSegments(text) {
+function splitNormalizedSegments(normalizedText) {
   // Lindungi titik di dalam angka (mis. 3.14 atau 10.000) tanpa memakai regex lookbehind.
-  const protectedText = normalizeInput(text)
+  const protectedText = normalizedText
     .replace(/(\p{N})\.(?=\p{N})/gu, `$1${NUMERIC_DOT_TOKEN}`);
 
   const segments = [];
@@ -33,13 +33,18 @@ function splitSentenceSegments(text) {
     .filter((segment) => segment.text);
 }
 
+const WORD_PATTERN = /\p{N}+(?:[.,]\p{N}+)*(?:['’-][\p{L}\p{N}]+)*|[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
+
+function tokenizeNormalized(normalizedText) {
+  return normalizedText.match(WORD_PATTERN) ?? [];
+}
+
 /**
  * Pecah teks menjadi daftar token kata/angka.
  * Titik dan koma dipertahankan hanya jika berada di antara angka (mis. 3.14, 1.000).
  */
 export function tokenize(text) {
-  return normalizeInput(text)
-    .match(/\p{N}+(?:[.,]\p{N}+)*(?:['’-][\p{L}\p{N}]+)*|[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [];
+  return tokenizeNormalized(normalizeInput(text));
 }
 
 /**
@@ -47,8 +52,8 @@ export function tokenize(text) {
  */
 export function countSentences(text) {
   let total = 0;
-  for (const segment of splitSentenceSegments(text)) {
-    if (segment.terminated && tokenize(segment.text).length > 0) total += 1;
+  for (const segment of splitNormalizedSegments(normalizeInput(text))) {
+    if (segment.terminated && /[\p{L}\p{N}]/u.test(segment.text)) total += 1;
   }
   return total;
 }
@@ -76,11 +81,11 @@ function countPhrases(words, length) {
 /**
  * Ekstrak kalimat ternormalisasi dengan panjang minimal 3 kata untuk pencocokan kalimat.
  */
-export function extractSentences(text) {
+function extractSentencesNormalized(normalizedText) {
   const sentences = [];
 
-  for (const segment of splitSentenceSegments(text)) {
-    const tokens = tokenize(segment.text);
+  for (const segment of splitNormalizedSegments(normalizedText)) {
+    const tokens = tokenizeNormalized(segment.text);
     if (segment.terminated && tokens.length >= MIN_SENTENCE_WORDS) {
       sentences.push(tokens.join(" "));
     }
@@ -89,19 +94,30 @@ export function extractSentences(text) {
   return sentences;
 }
 
-function calculateMultisetOverlap(mapA, mapB) {
-  const allKeys = new Set([...mapA.keys(), ...mapB.keys()]);
+export function extractSentences(text) {
+  return extractSentencesNormalized(normalizeInput(text));
+}
+
+function sumCounts(counts) {
+  let total = 0;
+  for (const count of counts.values()) total += count;
+  return total;
+}
+
+function calculateMultisetOverlap(mapA, mapB, totalA, totalB) {
+  const [smaller, larger] = mapA.size <= mapB.size ? [mapA, mapB] : [mapB, mapA];
   const sharedKeys = [];
   let matchedOccurrences = 0;
-  let unionOccurrences = 0;
 
-  for (const key of allKeys) {
-    const countA = mapA.get(key) ?? 0;
-    const countB = mapB.get(key) ?? 0;
-    if (countA > 0 && countB > 0) sharedKeys.push(key);
-    matchedOccurrences += Math.min(countA, countB);
-    unionOccurrences += Math.max(countA, countB);
+  for (const [key, count] of smaller) {
+    const otherCount = larger.get(key) ?? 0;
+    if (otherCount > 0) {
+      sharedKeys.push(key);
+      matchedOccurrences += Math.min(count, otherCount);
+    }
   }
+
+  const unionOccurrences = totalA + totalB - matchedOccurrences;
 
   sharedKeys.sort((a, b) => a.localeCompare(b, "id"));
 
@@ -150,17 +166,28 @@ export function getInterpretation(percentage, matchCount) {
 }
 
 export function compare(textA, textB) {
-  const wordsA = tokenize(textA);
-  const wordsB = tokenize(textB);
+  const normalizedA = normalizeInput(textA);
+  const normalizedB = normalizeInput(textB);
+  const wordsA = tokenizeNormalized(normalizedA);
+  const wordsB = tokenizeNormalized(normalizedB);
   // Panjang rangkaian mengikuti teks terpendek agar teks di bawah lima kata tetap bisa dibandingkan.
   const phraseLength = Math.min(PHRASE_LENGTH, wordsA.length, wordsB.length);
   const phrasesA = countPhrases(wordsA, phraseLength);
   const phrasesB = countPhrases(wordsB, phraseLength);
-  const phraseOverlap = calculateMultisetOverlap(phrasesA, phrasesB);
-  const wordOverlap = calculateMultisetOverlap(countItems(wordsA), countItems(wordsB));
+  const totalPhrasesA = sumCounts(phrasesA);
+  const totalPhrasesB = sumCounts(phrasesB);
+  const phraseOverlap = calculateMultisetOverlap(phrasesA, phrasesB, totalPhrasesA, totalPhrasesB);
+  const wordsCountA = countItems(wordsA);
+  const wordsCountB = countItems(wordsB);
+  const wordOverlap = calculateMultisetOverlap(
+    wordsCountA,
+    wordsCountB,
+    sumCounts(wordsCountA),
+    sumCounts(wordsCountB)
+  );
 
-  const sentencesA = extractSentences(textA);
-  const sentenceSetB = new Set(extractSentences(textB));
+  const sentencesA = extractSentencesNormalized(normalizedA);
+  const sentenceSetB = new Set(extractSentencesNormalized(normalizedB));
   const seenSharedSentences = new Set();
   const sharedSentences = [];
 
@@ -174,8 +201,8 @@ export function compare(textA, textB) {
   return {
     percentage: phraseOverlap.percentage,
     sharedPhrases: phraseOverlap.sharedKeys,
-    totalPhraseOccurrencesA: [...phrasesA.values()].reduce((total, count) => total + count, 0),
-    totalPhraseOccurrencesB: [...phrasesB.values()].reduce((total, count) => total + count, 0),
+    totalPhraseOccurrencesA: totalPhrasesA,
+    totalPhraseOccurrencesB: totalPhrasesB,
     matchedPhraseOccurrences: phraseOverlap.matchedOccurrences,
     unionPhraseOccurrences: phraseOverlap.unionOccurrences,
     sharedSentences,

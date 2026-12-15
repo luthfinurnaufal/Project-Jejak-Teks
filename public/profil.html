@@ -3,13 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" id="theme-color-light" content="#FAF8FF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" id="theme-color-dark" content="#0B1326" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" id="theme-color-light" content="#e8ebf4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" id="theme-color-dark" content="#070c19" media="(prefers-color-scheme: dark)">
     <script>
       try {
         var savedTheme = localStorage.getItem("jejakteks-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.dataset.theme = savedTheme;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.dataset.theme = "dark";
         }
       } catch (error) {}
     </script>
@@ -54,7 +56,6 @@
             <li><a href="index.html#pemeriksaan">Pemeriksaan</a></li>
             <li><a href="index.html#rekomendasi">Kesimpulan</a></li>
             <li><a href="index.html#konteks">Konteks kajian</a></li>
-            <li><a href="profil.html" aria-current="page">Profil pembuat</a></li>
           </ul>
         </nav>
         <div class="header-actions">
@@ -99,7 +100,7 @@
               </span>
             </button>
 
-            <button class="creator-item" type="button" data-creator-id="rizzqi" data-photo="assets/creators/rizzqi.jpg" aria-pressed="false" aria-controls="creator-profile-panel">
+            <button class="creator-item" type="button" data-creator-id="rizzqi" data-photo="assets/creators/rizzqi.jpg" data-thumb="assets/creators/rizzqi-thumb.jpg" aria-pressed="false" aria-controls="creator-profile-panel">
               <span class="creator-thumb">
                 <span data-thumb-initials>RM</span>
                 <img data-thumb-img width="48" height="48" alt="" hidden>
@@ -110,7 +111,7 @@
               </span>
             </button>
 
-            <button class="creator-item" type="button" data-creator-id="luthfi" data-photo="assets/creators/luthfi.png" aria-pressed="false" aria-controls="creator-profile-panel">
+            <button class="creator-item" type="button" data-creator-id="luthfi" data-photo="assets/creators/luthfi.png" data-thumb="assets/creators/luthfi-thumb.png" aria-pressed="false" aria-controls="creator-profile-panel">
               <span class="creator-thumb">
                 <span data-thumb-initials>LN</span>
                 <img data-thumb-img width="48" height="48" alt="" hidden>
@@ -194,7 +195,6 @@
       <div class="site-footer-bottom">
         <p>Alat bantu peninjauan akademik · © 2026 · Program Studi Sistem Informasi Universitas BTH</p>
         <div class="footer-bottom-actions">
-          <button class="footer-motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Jeda pola latar</button>
           <a href="#main">Kembali ke atas</a>
         </div>
       </div>

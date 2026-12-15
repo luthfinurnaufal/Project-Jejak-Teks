@@ -4,13 +4,15 @@
     <meta charset="utf-8">
     <meta name="google-site-verification" content="dyJe3I_1o7Y8Oy86IHwXVYpxz72w7bfrkLG8xI55TOs" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" id="theme-color-light" content="#FAF8FF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" id="theme-color-dark" content="#0B1326" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" id="theme-color-light" content="#e8ebf4" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" id="theme-color-dark" content="#070c19" media="(prefers-color-scheme: dark)">
     <script>
       try {
         var savedTheme = localStorage.getItem("jejakteks-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.dataset.theme = savedTheme;
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.dataset.theme = "dark";
         }
       } catch (error) {}
     </script>
@@ -64,7 +66,6 @@
             <li><a href="#pemeriksaan">Pemeriksaan</a></li>
             <li><a href="#rekomendasi">Kesimpulan</a></li>
             <li><a href="#konteks">Konteks kajian</a></li>
-            <li><a href="profil.html">Profil pembuat</a></li>
           </ul>
         </nav>
         <div class="header-actions">
@@ -172,13 +173,15 @@
           </details>
           <div class="result-details">
             <div><span class="detail-label">Frasa kata sama</span><strong id="match-count">0</strong></div>
-            <div><span class="detail-label">Kalimat utuh sama</span><strong id="sentence-count">0</strong></div>
+            <div><span class="detail-label">Kalimat utuh yang sama</span><strong id="sentence-count">0</strong></div>
             <div><span class="detail-label">Tumpang tindih kata</span><strong id="word-overlap">0%</strong></div>
             <div class="result-guidance"><span class="detail-label">Cara membaca</span><p id="interpretation-guidance">Tinjau frasa dan kalimat yang sama bersama konteks sumber dan instruksi tugas.</p></div>
           </div>
           <div class="matches-wrap">
             <h3>Kalimat utuh yang sama</h3>
+            <p id="sentence-range" class="match-range" aria-live="polite" hidden></p>
             <ul id="sentence-list" class="match-list"></ul>
+            <button class="match-toggle" id="sentence-toggle" type="button" aria-controls="sentence-list" aria-expanded="false" hidden></button>
             <p id="no-sentences" class="empty-match" hidden>Belum ada kalimat utuh (minimal 3 kata) yang identik di kedua teks.</p>
           </div>
           <div class="matches-wrap matches-wrap-phrases">
@@ -253,7 +256,6 @@
       <div class="site-footer-bottom">
         <p>Alat bantu peninjauan akademik · © 2026 · Program Studi Sistem Informasi Universitas BTH</p>
         <div class="footer-bottom-actions">
-          <button class="footer-motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Jeda pola latar</button>
           <a href="#pemeriksaan">Kembali ke atas</a>
         </div>
       </div>

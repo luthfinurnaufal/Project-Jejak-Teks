@@ -110,7 +110,7 @@
 
 @media (max-width: 700px) {
   :root {
-    --content-inset: 24px;
+    --content-inset: 40px;
   }
 
   html {
@@ -139,7 +139,7 @@
 
   .research-context,
   .system-section {
-    padding: 22px;
+    padding: 24px 22px;
   }
 
   .site-header-inner {
@@ -251,6 +251,7 @@
   }
 
   .context-copy > p:not(.eyebrow),
+  .method-card > p:last-child,
   .score-method-copy,
   .score-breakdown,
   .local-processing-note {
@@ -351,7 +352,7 @@
 
   .checker-section,
   .profile-section {
-    padding: 18px 14px;
+    padding: 20px 18px;
     margin-inline: 0;
   }
 
@@ -367,7 +368,7 @@
   }
 
   .text-field {
-    padding: 12px;
+    padding: 14px;
   }
 
   .file-row {
