@@ -49,9 +49,26 @@
     padding: 12px var(--content-inset) 10px;
   }
 
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
   .site-navigation {
+    display: none;
     order: 3;
     flex-basis: 100%;
+  }
+
+  .site-header.is-menu-open .site-navigation {
+    display: block;
+  }
+
+  .site-header.is-menu-open .header-actions {
+    display: flex;
+    order: 4;
+    flex-basis: 100%;
+    margin-left: 0;
   }
 
   .site-navigation-list {
@@ -71,6 +88,7 @@
   }
 
   .header-actions {
+    display: none;
     margin-left: auto;
     gap: 8px;
   }

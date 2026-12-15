@@ -183,3 +183,33 @@
   transform: translateY(1px);
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  background: var(--surface);
+  font: 600 0.875rem var(--sans);
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.menu-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-wash);
+}
+
+.menu-toggle:active {
+  background: var(--surface-container-high);
+}
+
+.menu-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+

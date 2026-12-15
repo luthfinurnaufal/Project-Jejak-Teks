@@ -22,9 +22,36 @@ function syncBackgroundMotion() {
   document.documentElement.classList.toggle("is-page-hidden", document.hidden);
 }
 
+function initMenuToggle() {
+  const button = document.querySelector("#menu-toggle");
+  const header = document.querySelector(".site-header");
+  if (!button || !header) return;
+
+  const icon = button.querySelector(".menu-toggle-icon");
+  const setOpen = (open) => {
+    header.classList.toggle("is-menu-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (icon) icon.textContent = open ? "✕" : "☰";
+  };
+
+  button.addEventListener("click", () => {
+    setOpen(!header.classList.contains("is-menu-open"));
+  });
+  header.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("is-menu-open")) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+}
+
 document.addEventListener("visibilitychange", syncBackgroundMotion);
 syncBackgroundMotion();
 initThemeController();
+initMenuToggle();
 initCreatorProfiles();
 window.__jejakteksReady = true;
 
