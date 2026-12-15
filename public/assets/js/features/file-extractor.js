@@ -5,7 +5,7 @@ const LIBRARY_URLS = {
   tesseract: "https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"
 };
 const PDFJS_VERSION = "6.5.438";
-const MAX_PDF_PAGES = 25;
+const MAX_PDF_PAGES = 30;
 export const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
 export const SUPPORTED_FILE_EXTENSIONS = new Set(["txt", "jpg", "jpeg", "png", "pdf", "docx"]);
 const scriptPromises = new Map();

@@ -19,8 +19,17 @@
     gap: 28px;
   }
 
-  .checker-section {
+  .checker-section,
+  .profile-section {
     padding: 26px;
+  }
+
+  .profile-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-list {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   }
 
   .text-field {
@@ -51,10 +60,16 @@
     padding: 2px 0;
   }
 
+  .header-actions {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .header-profile-button,
+  .theme-toggle,
   .header-cta {
     min-height: 44px;
     padding-inline: 12px;
-    margin-left: auto;
     font-size: 0.875rem;
   }
 
@@ -73,9 +88,40 @@
     padding: 22px;
   }
 
-  .checker-section {
+  .profile-page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 0 20px;
+  }
+
+  .checker-section,
+  .profile-section {
     padding: 22px;
     border-radius: 8px;
+  }
+
+  .creator-list {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-detail-card {
+    padding: 18px;
+  }
+
+  .profile-detail-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .profile-close-button {
+    align-self: flex-start;
+  }
+
+  .profile-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .section-heading {
@@ -111,6 +157,11 @@
 
   .result {
     padding: 18px;
+  }
+
+  .result-details {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .research-context {
@@ -157,6 +208,8 @@
     font-size: 0.875rem;
   }
 
+  .header-profile-button,
+  .theme-toggle,
   .header-cta {
     padding-inline: 10px;
   }
@@ -178,9 +231,21 @@
     font-size: 0.875rem;
   }
 
-  .checker-section {
+  .checker-section,
+  .profile-section {
     padding: 18px 14px;
     margin-inline: 0;
+  }
+
+  .profile-identity {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .profile-photo-frame {
+    width: 96px;
+    height: 120px;
   }
 
   .text-field {

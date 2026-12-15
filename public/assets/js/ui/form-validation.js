@@ -1,8 +1,6 @@
 // Penghitungan kata dan validasi formulir.
 
-import { tokenize } from "../core/similarity.js?v=20261205-static";
-
-export const MIN_WORDS = 5;
+import { countSentences, tokenize } from "../core/similarity.js?v=20261215-kalimat";
 
 export function countWords(text) {
   return tokenize(text).length;
@@ -13,9 +11,15 @@ export function setMessage(messageElement, text, isError = false) {
   messageElement.classList.toggle("is-error", isError);
 }
 
+function formatTextMeta(text) {
+  return `${countWords(text)} kata · ${countSentences(text)} kalimat`;
+}
+
 export function updateCounts(elements) {
-  elements.countA.value = `${countWords(elements.textA.value)} kata`;
-  elements.countB.value = `${countWords(elements.textB.value)} kata`;
+  const countTextA = formatTextMeta(elements.textA.value);
+  const countTextB = formatTextMeta(elements.textB.value);
+  elements.countA.textContent = countTextA;
+  elements.countB.textContent = countTextB;
 }
 
 export function clearValidation(elements) {
@@ -24,18 +28,18 @@ export function clearValidation(elements) {
 }
 
 export function validateTexts(elements) {
-  const textAIsShort = countWords(elements.textA.value) < MIN_WORDS;
-  const textBIsShort = countWords(elements.textB.value) < MIN_WORDS;
+  const textAIsEmpty = countWords(elements.textA.value) === 0;
+  const textBIsEmpty = countWords(elements.textB.value) === 0;
 
-  if (!textAIsShort && !textBIsShort) {
+  if (!textAIsEmpty && !textBIsEmpty) {
     clearValidation(elements);
     return true;
   }
 
-  elements.textA.setAttribute("aria-invalid", String(textAIsShort));
-  elements.textB.setAttribute("aria-invalid", String(textBIsShort));
+  elements.textA.setAttribute("aria-invalid", String(textAIsEmpty));
+  elements.textB.setAttribute("aria-invalid", String(textBIsEmpty));
   elements.result.hidden = true;
-  setMessage(elements.message, `Setiap teks perlu sedikitnya ${MIN_WORDS} kata. Periksa kolom yang ditandai.`, true);
-  (textAIsShort ? elements.textA : elements.textB).focus();
+  setMessage(elements.message, "Isi teks di kedua kolom terlebih dahulu. Periksa kolom yang ditandai.", true);
+  (textAIsEmpty ? elements.textA : elements.textB).focus();
   return false;
 }

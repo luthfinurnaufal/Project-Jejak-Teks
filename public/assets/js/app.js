@@ -1,21 +1,22 @@
 // Entry point: hubungkan form, pembaca berkas, dan tampilan hasil.
 
-import { compare } from "./core/similarity.js?v=20261205-static";
+import { compare } from "./core/similarity.js?v=20261215-kalimat";
 import {
   extractFileText,
   getFileErrorMessage,
   MAX_FILE_SIZE_BYTES,
   SUPPORTED_FILE_EXTENSIONS
-} from "./features/file-extractor.js";
+} from "./features/file-extractor.js?v=20261215-kalimat";
 import {
   clearValidation,
   countWords,
   setMessage,
   updateCounts,
-  validateTexts,
-  MIN_WORDS
-} from "./ui/form-validation.js?v=20261205-static";
-import { renderResult } from "./ui/result-renderer.js?v=20261205-static";
+  validateTexts
+} from "./ui/form-validation.js?v=20261215-kalimat";
+import { renderResult } from "./ui/result-renderer.js?v=20261215-kalimat";
+import { initThemeController } from "./ui/theme-controller.js?v=20261215-kalimat";
+import { initCreatorProfiles } from "./features/creator-profile.js?v=20261215-kalimat";
 
 function syncBackgroundMotion() {
   document.documentElement.classList.toggle("is-page-hidden", document.hidden);
@@ -23,6 +24,9 @@ function syncBackgroundMotion() {
 
 document.addEventListener("visibilitychange", syncBackgroundMotion);
 syncBackgroundMotion();
+initThemeController();
+initCreatorProfiles();
+window.__jejakteksReady = true;
 
 // Elemen yang dipakai lintas handler.
 const elements = {
@@ -40,10 +44,16 @@ const elements = {
   compareButton: document.querySelector("#compare-button"),
   clearButton: document.querySelector("#clear-button"),
   score: document.querySelector("#score"),
+  scoreOverlap: document.querySelector("#score-overlap"),
+  scoreShort: document.querySelector("#score-short"),
   resultExplainer: document.querySelector("#result-explainer"),
   scoreBreakdown: document.querySelector("#score-breakdown"),
   matchCount: document.querySelector("#match-count"),
+  sentenceCount: document.querySelector("#sentence-count"),
+  wordOverlap: document.querySelector("#word-overlap"),
   interpretation: document.querySelector("#interpretation"),
+  sentenceList: document.querySelector("#sentence-list"),
+  noSentences: document.querySelector("#no-sentences"),
   matchList: document.querySelector("#match-list"),
   matchRange: document.querySelector("#match-range"),
   matchToggle: document.querySelector("#match-toggle"),
@@ -69,14 +79,14 @@ function handleInput(event) {
 
   if (!elements.textA.hasAttribute("aria-invalid") && !elements.textB.hasAttribute("aria-invalid")) return;
 
-  const textAIsShort = countWords(elements.textA.value) < MIN_WORDS;
-  const textBIsShort = countWords(elements.textB.value) < MIN_WORDS;
-  elements.textA.setAttribute("aria-invalid", String(textAIsShort));
-  elements.textB.setAttribute("aria-invalid", String(textBIsShort));
+  const textAIsEmpty = countWords(elements.textA.value) === 0;
+  const textBIsEmpty = countWords(elements.textB.value) === 0;
+  elements.textA.setAttribute("aria-invalid", String(textAIsEmpty));
+  elements.textB.setAttribute("aria-invalid", String(textBIsEmpty));
 
-  if (!textAIsShort && !textBIsShort) {
+  if (!textAIsEmpty && !textBIsEmpty) {
     clearValidation(elements);
-    setMessage(elements.message, "Kedua teks sudah memenuhi jumlah kata minimum.");
+    setMessage(elements.message, "Kedua teks siap diperiksa.");
   }
 }
 
@@ -161,7 +171,8 @@ async function handleSubmit(event) {
     setMessage(elements.message, "Perbandingan selesai di perangkat ini.");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     elements.result.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
-  } catch {
+  } catch (error) {
+    console.error(error);
     setMessage(elements.message, "Pemeriksaan gagal. Pastikan kedua teks masih tersedia, lalu coba lagi.", true);
   } finally {
     elements.form.setAttribute("aria-busy", "false");
@@ -185,11 +196,20 @@ function clearTexts() {
   elements.textA.focus();
 }
 
-// Pasang event handler dan hitung kondisi awal form.
-elements.textA.addEventListener("input", handleInput);
-elements.textB.addEventListener("input", handleInput);
-elements.fileA.addEventListener("change", handleFileSelection);
-elements.fileB.addEventListener("change", handleFileSelection);
-elements.form.addEventListener("submit", handleSubmit);
-elements.clearButton.addEventListener("click", clearTexts);
-updateCounts(elements);
+// Pasang event handler hanya jika elemen pemeriksaan teks tersedia di halaman ini.
+if (
+  elements.form
+  && elements.textA
+  && elements.textB
+  && elements.fileA
+  && elements.fileB
+  && elements.clearButton
+) {
+  elements.textA.addEventListener("input", handleInput);
+  elements.textB.addEventListener("input", handleInput);
+  elements.fileA.addEventListener("change", handleFileSelection);
+  elements.fileB.addEventListener("change", handleFileSelection);
+  elements.form.addEventListener("submit", handleSubmit);
+  elements.clearButton.addEventListener("click", clearTexts);
+  updateCounts(elements);
+}

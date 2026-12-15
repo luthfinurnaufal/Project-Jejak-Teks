@@ -91,7 +91,7 @@ textarea {
   border: 1px solid var(--outline);
   border-radius: var(--radius-control);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--input-surface);
   font: 400 0.94rem / 1.6 var(--sans);
   resize: vertical;
 }
@@ -147,9 +147,10 @@ textarea[aria-invalid="true"] {
   border: 1px solid var(--outline);
   border-radius: var(--radius-control);
   color: var(--ink);
-  background: var(--surface);
+  background: var(--input-surface);
   font-size: 0.875rem;
   font-weight: 700;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
 }
 
 .file-button:hover {
@@ -176,7 +177,11 @@ textarea[aria-invalid="true"] {
 }
 
 .file-status.is-error {
+  padding: 6px 10px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius-control);
   color: var(--on-error-container);
+  background: var(--error-container);
   font-weight: 600;
 }
 
@@ -196,7 +201,11 @@ textarea[aria-invalid="true"] {
 }
 
 .form-message.is-error {
+  padding: 8px 12px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius-control);
   color: var(--on-error-container);
+  background: var(--error-container);
   font-weight: 600;
 }
 
@@ -237,6 +246,10 @@ textarea[aria-invalid="true"] {
   background: var(--primary-hover);
 }
 
+.button-primary:active {
+  transform: translateY(1px);
+}
+
 .button-quiet {
   color: var(--ink);
   background: transparent;
@@ -246,10 +259,15 @@ textarea[aria-invalid="true"] {
   background: var(--primary-wash);
 }
 
+.button-quiet:active {
+  background: var(--surface-container-high);
+}
+
 .button:disabled {
   border-color: var(--outline);
   color: var(--muted);
   background: var(--surface-soft);
+  opacity: 0.72;
 }
 
 .result {
@@ -284,7 +302,7 @@ textarea[aria-invalid="true"] {
   margin-top: 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
-  background: var(--surface);
+  background: var(--input-surface);
 }
 
 .score-method summary {
@@ -336,6 +354,14 @@ textarea[aria-invalid="true"] {
   line-height: 1.4;
 }
 
+.score-overlap,
+.score-short {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 .score-note {
   margin: 6px 0 0;
   color: var(--ink);
@@ -346,12 +372,18 @@ textarea[aria-invalid="true"] {
 
 .result-details {
   display: grid;
-  grid-template-columns: 0.65fr 1.35fr;
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
   padding: 16px 0;
   margin: 20px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.result-guidance {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .detail-label {
@@ -371,6 +403,12 @@ textarea[aria-invalid="true"] {
   line-height: 1.55;
 }
 
+.matches-wrap-phrases {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
 .matches-wrap h3 {
   margin: 0 0 10px;
   font-size: 1rem;
@@ -383,6 +421,7 @@ textarea[aria-invalid="true"] {
   line-height: 1.45;
 }
 
+.match-list[hidden],
 .match-range[hidden],
 .match-toggle[hidden] {
   display: none;

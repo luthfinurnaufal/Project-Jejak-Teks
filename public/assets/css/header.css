@@ -79,6 +79,85 @@
   color: var(--primary);
 }
 
+.site-navigation a[aria-current="page"] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.header-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.header-profile-button:hover {
+  border-color: var(--primary);
+  background: var(--primary-wash);
+}
+
+.header-profile-button:active {
+  background: var(--surface-container-high);
+}
+
+.header-profile-button[aria-current="page"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-wash);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  background: var(--surface);
+  font: 600 0.8125rem var(--sans);
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-wash);
+}
+
+.theme-toggle:active {
+  background: var(--surface-container-high);
+}
+
+.theme-toggle[aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-wash);
+}
+
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -93,9 +172,14 @@
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 120ms ease-out;
 }
 
 .header-cta:hover {
   background: var(--primary-hover);
+}
+
+.header-cta:active {
+  transform: translateY(1px);
 }
 

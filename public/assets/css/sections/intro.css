@@ -53,6 +53,7 @@
 
 .method-card {
   padding: 26px 25px 24px;
+  border: 1px solid var(--method-border);
   border-radius: var(--radius-card);
   color: var(--method-ink);
   background: var(--method-surface);
@@ -86,7 +87,7 @@
   width: 27px;
   height: 27px;
   place-items: center;
-  border: 1px solid var(--outline);
+  border: 1px solid var(--method-divider);
   border-radius: 4px;
   color: var(--method-ink);
   font-size: 0.75rem;

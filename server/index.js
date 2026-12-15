@@ -9,9 +9,13 @@ const publicDirectory = path.join(projectDirectory, "public");
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
   ".woff2": "font/woff2"
 };
 
@@ -43,11 +47,12 @@ const server = createServer(async (request, response) => {
     return;
   }
 
-  const publicPath = pathname === "/" || pathname === "/public/"
+  const normalizedPath = pathname === "/profil" ? "/profil.html" : pathname;
+  const publicPath = normalizedPath === "/" || normalizedPath === "/public/"
     ? "/index.html"
-    : pathname.startsWith("/public/")
-      ? pathname.slice("/public".length)
-      : pathname;
+    : normalizedPath.startsWith("/public/")
+      ? normalizedPath.slice("/public".length)
+      : normalizedPath;
   const filePath = path.resolve(publicDirectory, `.${publicPath}`);
 
   if (filePath !== publicDirectory && !filePath.startsWith(`${publicDirectory}${path.sep}`)) {
@@ -62,10 +67,12 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    const ext = path.extname(filePath).toLowerCase();
+    const noCacheExts = new Set([".html", ".js", ".css"]);
     response.writeHead(200, {
-      "Content-Type": mimeTypes[path.extname(filePath).toLowerCase()] ?? "application/octet-stream",
+      "Content-Type": mimeTypes[ext] ?? "application/octet-stream",
       "X-Content-Type-Options": "nosniff",
-      "Cache-Control": path.extname(filePath).toLowerCase() === ".html" ? "no-cache" : "public, max-age=3600"
+      "Cache-Control": noCacheExts.has(ext) ? "no-cache" : "public, max-age=3600"
     });
 
     if (request.method === "HEAD") {

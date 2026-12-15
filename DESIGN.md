@@ -1,5 +1,5 @@
 ---
-name: "JejakTeks — Architectural Slate & Blue"
+name: "JejakTeks: Architectural Slate & Blue"
 description: "Minimalist white-blue and black-blue editorial design system with crisp hairline grid rails for academic text comparison."
 ---
 
@@ -212,7 +212,7 @@ motion:
 
 ## Voice & Content Strategy
 
-Copy is in clear, academic Indonesian matching the JejakTeks product domain. Tone is neutral, objective, and direct—emphasizing that similarity scores support human review rather than proving plagiarism. Action labels use clear verb phrases (`Pilih berkas`, `Periksa kemiripan`, `Mulai dengan dua teks`), and section indices use `01 /`, `02 /` monospace eyebrows.
+Copy is in clear, academic Indonesian matching the JejakTeks product domain. Tone is neutral, objective, and direct, emphasizing that similarity scores support human review rather than proving plagiarism. Action labels use clear verb phrases (`Pilih berkas`, `Periksa kemiripan`, `Mulai dengan dua teks`), and section indices use `01 /`, `02 /` monospace eyebrows.
 
 ## Components
 
@@ -220,7 +220,7 @@ Component implementations live as individual HTML sticker sheet files in
 `components/`. Each file contains the canonical, styled HTML components with
 `<!-- COMPONENT: name -->` comment markers. Read each file before use.
 
-- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
-- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
-- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`
-- **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`
+- **Button** → `@components/button.html`: `button-primary`, `button-icon`, `button-with-icon`
+- **Card** → `@components/card.html`: `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
+- **Input Field** → `@components/input-field.html`: `input-field-text`, `input-field-icon`
+- **Typography** → `@components/typography.html`: `typography-display`, `typography-body`, `typography-label`

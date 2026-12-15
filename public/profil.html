@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" id="theme-color-light" content="#FAF8FF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" id="theme-color-dark" content="#0B1326" media="(prefers-color-scheme: dark)">
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("jejakteks-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {}
+    </script>
+    <title>JejakTeks | Profil pembuat</title>
+    <meta name="description" content="Profil tim penyusun JejakTeks dari Program Studi Sistem Informasi Universitas Bakti Tunas Husada Tasikmalaya.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jejakteks.vercel.app/profil.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/favicon/jejakteks.png">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/sections/checker.css">
+    <link rel="stylesheet" href="assets/css/sections/profile.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <script type="module" src="assets/js/app.js?v=20261215-kalimat"></script>
+    <script defer>
+      window.addEventListener("DOMContentLoaded", function () {
+        if (window.__jejakteksReady) return;
+        var empty = document.querySelector("#profile-empty-state p");
+        if (empty && window.location.protocol === "file:") {
+          empty.textContent = "Halaman dibuka melalui file:// sehingga modul JavaScript diblokir browser. Jalankan npm start lalu buka http://localhost:3000/profil.html.";
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke profil pembuat</a>
+
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="index.html#pemeriksaan" aria-label="JejakTeks, beranda">
+          <span class="site-brand-name">Jejak<span>Teks</span></span>
+          <span class="site-brand-note">Pemeriksaan teks tugas</span>
+        </a>
+        <nav class="site-navigation" aria-label="Navigasi utama">
+          <ul class="site-navigation-list">
+            <li><a href="index.html#pemeriksaan">Pemeriksaan</a></li>
+            <li><a href="index.html#rekomendasi">Kesimpulan</a></li>
+            <li><a href="index.html#konteks">Konteks kajian</a></li>
+            <li><a href="profil.html" aria-current="page">Profil pembuat</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a class="header-profile-button" href="profil.html" aria-current="page">Profil</a>
+          <a class="header-cta" href="index.html#pemeriksaan">Bandingkan teks</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="profile-page-intro" aria-labelledby="profile-page-title">
+        <div>
+          <p class="section-index">04 / PROFIL PEMBUAT</p>
+          <h1 id="profile-page-title">Tim penyusun JejakTeks</h1>
+          <p class="profile-page-lede">Kenali pembuat JejakTeks dari Program Studi Sistem Informasi, Universitas Bakti Tunas Husada Tasikmalaya. Klik salah satu pembuat untuk membuka profil.</p>
+        </div>
+        <a class="profile-back-link" href="index.html#pemeriksaan">Kembali ke pemeriksaan</a>
+      </section>
+
+      <section class="profile-section" id="profil" aria-labelledby="profile-section-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">DAFTAR PENYUSUN</p>
+            <h2 id="profile-section-title">Pilih pembuat untuk melihat profil</h2>
+          </div>
+          <p>Foto profil diambil dari berkas situs.</p>
+        </div>
+
+        <div class="profile-workspace">
+          <div class="creator-list" role="group" aria-label="Daftar pembuat JejakTeks">
+            <button class="creator-item" type="button" data-creator-id="dira" data-photo="assets/creators/dira.jpg" data-thumb="assets/creators/dira-thumb.jpg" data-photo-position="center 40%" aria-pressed="false" aria-controls="creator-profile-panel">
+              <span class="creator-thumb">
+                <span data-thumb-initials>MD</span>
+                <img data-thumb-img width="48" height="48" alt="" hidden>
+              </span>
+              <span class="creator-item-meta">
+                <span class="creator-item-name">Muhamad Dira Anshori</span>
+                <span class="creator-item-action" data-item-action>Lihat profil</span>
+              </span>
+            </button>
+
+            <button class="creator-item" type="button" data-creator-id="rizzqi" data-photo="assets/creators/rizzqi.jpg" aria-pressed="false" aria-controls="creator-profile-panel">
+              <span class="creator-thumb">
+                <span data-thumb-initials>RM</span>
+                <img data-thumb-img width="48" height="48" alt="" hidden>
+              </span>
+              <span class="creator-item-meta">
+                <span class="creator-item-name">Rizzqi Maulana Ilhami</span>
+                <span class="creator-item-action" data-item-action>Lihat profil</span>
+              </span>
+            </button>
+
+            <button class="creator-item" type="button" data-creator-id="luthfi" data-photo="assets/creators/luthfi.png" aria-pressed="false" aria-controls="creator-profile-panel">
+              <span class="creator-thumb">
+                <span data-thumb-initials>LN</span>
+                <img data-thumb-img width="48" height="48" alt="" hidden>
+              </span>
+              <span class="creator-item-meta">
+                <span class="creator-item-name">Luthfi Nur Naufal</span>
+                <span class="creator-item-action" data-item-action>Lihat profil</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="profile-detail-card" id="creator-profile-panel" aria-live="polite">
+            <div class="profile-empty-state" id="profile-empty-state">
+              <p>Belum ada profil yang dipilih. Klik salah satu pembuat di daftar untuk menampilkan detail profil.</p>
+            </div>
+
+            <div class="profile-detail-view" id="profile-detail-view" hidden>
+              <div class="profile-detail-header">
+                <div class="profile-identity">
+                  <div class="profile-photo-frame">
+                    <span id="profile-initials">MD</span>
+                    <img id="profile-photo-img" width="112" height="112" alt="" hidden>
+                  </div>
+                  <div class="profile-heading-copy">
+                    <h3 id="profile-name">Nama pembuat</h3>
+                    <p id="profile-affiliation" class="profile-affiliation">Tim Pengembang JejakTeks · Program Studi Sistem Informasi, Universitas Bakti Tunas Husada Tasikmalaya</p>
+                  </div>
+                </div>
+                <button class="profile-close-button" id="profile-close" type="button">Tutup</button>
+              </div>
+
+              <div class="profile-meta-grid">
+                <div class="profile-meta-item">
+                  <span class="profile-meta-label">Tautan profil</span>
+                  <a id="profile-link" class="profile-external-link" href="profil.html" target="_blank" rel="noopener">Tautan pembuat</a>
+                </div>
+                <div class="profile-meta-item">
+                  <span class="profile-meta-label">Sumber foto</span>
+                  <p class="profile-meta-value" id="profile-photo-source">Foto bawaan dari berkas situs</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" aria-labelledby="footer-title">
+      <div class="site-footer-main">
+        <section class="footer-about" aria-labelledby="footer-title">
+          <a class="site-brand" href="index.html#pemeriksaan" aria-label="JejakTeks, kembali ke pemeriksaan">
+            <span class="site-brand-name">Jejak<span>Teks</span></span>
+            <span class="site-brand-note">Pemeriksaan teks tugas</span>
+          </a>
+          <h2 id="footer-title">Alat bantu untuk meninjau kemiripan teks.</h2>
+          <p>Jejak Teks membandingkan dua teks tugas dan menyoroti rangkaian kata yang sama agar pengguna dapat meninjau isi bersama konteksnya.</p>
+          <p class="footer-note">Skor kemiripan bukan bukti plagiarisme dan tidak menentukan siapa yang menyalin.</p>
+        </section>
+
+        <nav class="footer-navigation" aria-label="Navigasi footer">
+          <h2>Jelajahi</h2>
+          <ul>
+            <li><a href="index.html#pemeriksaan">Pemeriksaan</a></li>
+            <li><a href="index.html#rekomendasi">Kesimpulan</a></li>
+            <li><a href="index.html#konteks">Konteks kajian</a></li>
+            <li><a href="profil.html" aria-current="page">Profil pembuat</a></li>
+          </ul>
+        </nav>
+
+        <section class="footer-contact" aria-labelledby="footer-contact-title">
+          <h2 id="footer-contact-title">Kontak pembuat</h2>
+          <p>Tautan eksternal tim penyusun JejakTeks:</p>
+          <ul class="footer-contact-list">
+            <li><a href="https://instagram.com/charlesclsius" target="_blank" rel="noopener">Muhamad Dira Anshori</a></li>
+            <li><a href="https://rizzqimln.my.id/" target="_blank" rel="noopener">Rizzqi Maulana Ilhami</a></li>
+            <li><a href="https://luthfinurnaufal.vercel.app/" target="_blank" rel="noopener">Luthfi Nur Naufal</a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="site-footer-bottom">
+        <p>Alat bantu peninjauan akademik · © 2026 · Program Studi Sistem Informasi Universitas BTH</p>
+        <div class="footer-bottom-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Tema gelap</button>
+          <button class="footer-motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Jeda pola latar</button>
+          <a href="#main">Kembali ke atas</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
